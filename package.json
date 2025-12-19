@@ -1,0 +1,19 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "sass:build": "sass --no-source-map --load-path=node_modules --quiet-deps --style=compressed resources/scss/app.scss:public/app.css",
+        "sass:watch": "sass --no-source-map --load-path=node_modules --quiet-deps --style=compressed --watch resources/scss/app.scss:public/app.css",
+        "js:build": "terser resources/js/*.js -o public/app.js --compress --mangle",
+        "js:watch": "nodemon --watch resources/js --ext js --exec \"npm run js:build\"",
+        "watch": "npm run sass:build && npm run js:build && concurrently --kill-others \"npm run sass:watch\" \"npm run js:watch\""
+    },
+    "dependencies": {
+        "bulma": "latest",
+        "concurrently": "latest",
+        "nodemon": "latest",
+        "sass": "latest",
+        "terser": "latest"
+    }
+}

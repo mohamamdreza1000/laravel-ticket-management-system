@@ -1,0 +1,117 @@
+@use 'mixins/font-face';
+
+$custom-font: '"Vazirmatn", system-ui';
+
+// Path to Bulma's sass folder
+@forward "bulma/sass" with (
+  $family-primary: $custom-font,
+  $family-sans-serif: $custom-font,
+  $family-monospace: $custom-font,
+  $cssvars-prefix: '',
+  $rtl: true,
+  $footer-background-color: #EDEFF3,
+  $primary: #E53935,
+  $link: #C62828
+);
+
+$font-weights: (
+  400: 'Regular',
+  700: 'Bold'
+);
+
+@each $weight, $suffix in $font-weights {
+  @include font-face.get('Vazirmatn', 'Vazirmatn-#{$suffix}', $weight);
+}
+
+:root {
+  direction: rtl;
+}
+
+.ltr,
+[type="tel"],
+[type="url"],
+[type="email"],
+[type="number"],
+[type="password"] {
+  direction: ltr;
+}
+
+.is-striped-bg {  
+  /* Diagonal stripes using linear-gradient */
+  background-image: repeating-linear-gradient(
+    45deg,                    /* diagonal angle */
+    rgba(218, 218, 218, 0.5), /* stripe color */
+    rgba(218, 218, 218, 0.5) 2%,   /* end of stripe as % of width */
+    transparent 2%,           /* start of gap */
+    transparent 5%            /* end of gap */
+  );
+
+  background-size: 200% 200%;  /* make it bigger to allow smooth animation */
+  animation: stripeMove 6s linear infinite; /* slower for nicer look */
+}
+
+/* Animate diagonally */
+@keyframes stripeMove {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+.is-laca-fullheight {
+  min-height: 100vh;
+}
+
+.is-laca-100height {
+  height: 100%;
+}
+
+// @TODO: Bulma has to let me avoid hard coding this and having a variable instead
+.navbar-item.is-active {
+  color: #FFFFFF !important;
+}
+
+// @TODO: Bulma has to let me set this dynamically
+.navbar-burger {
+  width: auto;
+  height: auto;
+
+  .burger-icon .line {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: 27px 27px;// center of SVG
+  }
+
+  &.is-active {
+    .burger-icon .line1 {
+      transform: translate(-5px, 7px) rotate(45deg);
+    }
+
+    .burger-icon .line2 {
+      opacity: 0;
+    }
+
+    .burger-icon .line3 {
+      transform: translate(-5px, -7px) rotate(-45deg);
+    }
+  }
+}
+
+// @TODO: Bulma has to handle this automatically
+.field .label {
+  cursor: pointer;
+}
+
+// @TODO: Bulma has to handle this automatically
+button.navbar-item {
+  background-color: hsla(var(--navbar-h), var(--navbar-s), calc(var(--navbar-item-background-l) + var(--navbar-item-background-l-delta)), var(--navbar-item-background-a));
+}
+
+// @TODO: Bulma has to handle this automatically
+button.navbar-item:hover,
+button.navbar-item:focus {
+  --navbar-item-background-l-delta: var(--navbar-item-hover-background-l-delta);
+  --navbar-item-background-a: 1;
+}
